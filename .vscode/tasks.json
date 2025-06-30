@@ -1,0 +1,13 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "Build with build.bat",
+			"command": "${workspaceFolder}/build.bat",
+			"problemMatcher": [],
+			"group": "build",
+			"detail": "compiler: build.bat"
+		}
+	]
+}
