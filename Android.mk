@@ -9,7 +9,6 @@ LOCAL_CFLAGS += -DHAVE_ZLIB
 LOCAL_CPP_FEATURES += exceptions
 LOCAL_MODULE    := mytool
 LOCAL_SRC_FILES := \
-src/main.cpp \
 minizip/mz_strm.c\
 minizip/mz_strm_buf.c \
 minizip/mz_strm_mem.c \
@@ -21,14 +20,14 @@ minizip/mz_os.c \
 minizip/mz_os_posix.c \
 minizip/mz_strm_split.c \
 minizip/mz_strm_zlib.c \
-jitana/util/axml_parser.cpp \
-tinyxml/tinyxml2.cpp \
+src/tinyxml2.cpp \
+src/axml_parser.cpp \
+src/arsc_parser.cpp \
+src/main.cpp \
 
 LOCAL_C_INCLUDES := \
 $(LOCAL_PATH)/minizip \
 $(LOCAL_PATH)/src \
-$(LOCAL_PATH)/jitana/util \
-$(LOCAL_PATH)/tinyxml \
 
 LOCAL_LDLIBS := -lz
 LOCAL_MODULE_CLASS := EXECUTABLES
