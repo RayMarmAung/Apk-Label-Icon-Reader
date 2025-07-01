@@ -137,15 +137,34 @@ int main(int argc, char *argv[])
         if (!success)
             throw;
 
+        if (!label.empty())
+            cout << "label: " << label << endl;
+
         if (ends_with(icon, ".xml"))
         {
-            success = axml::read_icon_xml(argv[1], icon.data());
+            /*string bg_icon, fg_icon;
+            success = axml::read_icon_xml(argv[1], icon.data(), bg_icon, fg_icon);
             if (!success)
                 throw;
-        }
 
-        cout << "label: " << label << endl;
-        cout << "icon: " << icon << endl;
+            if (!bg_icon.empty() && !fg_icon.empty())
+            {
+                success = arsc::read_label_icon(argv[1], bg_icon, fg_icon);
+                if (!success)
+                    throw;
+
+                if (ends_with(bg_icon, ".png") && !ends_with(fg_icon, ".png"))
+                {
+                    cout << "bg_icon: " << bg_icon << endl;
+                    cout << "fg_icon: " << fg_icon << endl;
+                }
+            } */
+        }
+        else
+        {
+            if (!icon.empty())
+                cout << "icon: " << icon << endl;
+        }
     }
     catch (...)
     {

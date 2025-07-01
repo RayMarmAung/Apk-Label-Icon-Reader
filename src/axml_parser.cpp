@@ -2035,7 +2035,7 @@ bool axml::read_label_icon(const char *path, std::string &label, std::string &ic
     return ret;
 }
 
-bool axml::read_icon_xml(const char *path, const char *entry) 
+bool axml::read_icon_xml(const char *path, const char *entry, std::string &bg_icon, std::string &fg_icon)
 {
     bool ret = 1;
 
@@ -2077,26 +2077,22 @@ bool axml::read_icon_xml(const char *path, const char *entry)
         axml_parser p(bs, doc, false);
         p.parse();
 
-        doc.Print();
+        //doc.Print();
 
-        /*tinyxml2::XMLElement *element = doc.FirstChildElement("manifest");
+        tinyxml2::XMLElement *element = doc.FirstChildElement("adaptive-icon");
         if (!element)
             throw;
 
-        tinyxml2::XMLElement *sub_element = element->FirstChildElement("application");
-        if (!sub_element)
-            throw;
+        tinyxml2::XMLElement *bg_element = element->FirstChildElement("background");
+        tinyxml2::XMLElement *fg_element = element->FirstChildElement("background");
 
-        const char *label_attr = sub_element->Attribute("android:label");
-        const char *icon_attr = sub_element->Attribute("android:icon");
+        const char *bg_attr = bg_element ? bg_element->FindAttribute("android:drawable") ? bg_element->FindAttribute("android:drawable")->Value() : nullptr
+                                         : nullptr;
+        const char *fg_attr = fg_element ? fg_element->FindAttribute("android:drawable") ? fg_element->FindAttribute("android:drawable")->Value() : nullptr
+                                         : nullptr;
 
-        if (!label_attr)
-            label_attr = sub_element->Attribute("label");
-        if (!icon_attr)
-            icon_attr = sub_element->Attribute("icon");
-
-        label = label_attr ? label_attr : "";
-        icon = icon_attr ? icon_attr : ""; */
+        bg_icon = bg_attr ? bg_attr : "";
+        fg_icon = fg_attr ? fg_attr : ""; 
     }
     catch (std::exception &ex)
     {

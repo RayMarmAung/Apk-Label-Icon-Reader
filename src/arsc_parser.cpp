@@ -190,7 +190,7 @@ namespace arsc
                         ResTable_entry *entry = 0;
                         if (tablePtr->header.id == lbl_type_id)
                             entry = getEntryFromEntryPool(tablePtr->entryPool, lbl_entry_id);
-                        else
+                        if (tablePtr->header.id == icon_type_id)
                             entry = getEntryFromEntryPool(tablePtr->entryPool, icon_entry_id);
 
                         if (entry != nullptr)
@@ -201,7 +201,7 @@ namespace arsc
                                 label = stringOfValue(value);
                                 if (validDValue(label))
                                 {
-                                    //std::cout << "lbl: " << label << std::endl;
+                                    // std::cout << "lbl: " << label << std::endl;
                                     lbl_id = extractDValue(label);
                                     if (lbl_id != -1)
                                     {
@@ -223,12 +223,12 @@ namespace arsc
                                 }
                                 lbl_found = 1;
                             }
-                            else if (tablePtr->header.id == icon_type_id)
+                            if (tablePtr->header.id == icon_type_id)
                             {
                                 icon = stringOfValue(value);
                                 if (validDValue(icon))
                                 {
-                                    //std::cout << "ico: " << icon << std::endl;
+                                    // std::cout << "ico: " << icon << std::endl;
                                     icon_id = extractDValue(icon);
                                     if (icon_id != -1)
                                     {
@@ -387,6 +387,27 @@ bool arsc::read_label_icon(const char *path, std::string &label, std::string &ic
 {
     bool ret = 1;
 
+    uint32_t lbl_id = 0,
+             icon_id = 0;
+
+    if (!label.empty())
+    {
+        if (label.find('/') != string::npos)
+            lbl_id = getNumber(label);
+        else 
+            lbl_id = -1;
+    }
+    if (!icon.empty())
+    {
+        if (icon.find('/') != string::npos)
+            icon_id = getNumber(icon);
+        else
+            icon_id = -1;
+    }
+
+    if (lbl_id == -1 && icon_id == -1)
+        return true;
+
     void *zip = mz_zip_reader_create();
     if (!zip)
     {
@@ -420,20 +441,6 @@ bool arsc::read_label_icon(const char *path, std::string &label, std::string &ic
 
     try
     {
-        uint32_t lbl_id = 0,
-                 icon_id = 0;
-
-        if (!label.empty())
-        {
-            if (label.find('/') != string::npos)
-                lbl_id = getNumber(label);
-        }
-        if (!icon.empty())
-        {
-            if (icon.find('/') != string::npos)
-                icon_id = getNumber(icon);
-        }
-
         buffered_stream bs(zip);
         arsc_parser p(bs);
         p.parse(lbl_id, icon_id, label, icon);

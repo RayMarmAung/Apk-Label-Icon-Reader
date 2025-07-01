@@ -18,7 +18,7 @@ namespace axml
     };
 
     bool read_label_icon(const char *path, std::string &label, std::string &icon);
-    bool read_icon_xml(const char *path, const char *entry);
+    bool read_icon_xml(const char *path, const char *entry, std::string &bg_icon, std::string &fg_icon);
 }
 
 #endif
