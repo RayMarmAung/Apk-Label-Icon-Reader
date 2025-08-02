@@ -1,0 +1,32 @@
+./obj/local/arm64-v8a/objs/mytool/minizip/mz_strm_split.o: \
+  minizip\mz_strm_split.c minizip\mz.h \
+  C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\stdlib.h \
+  C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\__config \
+  C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\string.h \
+  C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\limits.h \
+  C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\stdint.h \
+  C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\inttypes.h \
+  minizip\mz_os.h minizip\mz_strm.h minizip\mz_strm_split.h \
+  C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\stdio.h
+
+minizip\mz.h:
+
+C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\stdlib.h:
+
+C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\__config:
+
+C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\string.h:
+
+C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\limits.h:
+
+C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\stdint.h:
+
+C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\inttypes.h:
+
+minizip\mz_os.h:
+
+minizip\mz_strm.h:
+
+minizip\mz_strm_split.h:
+
+C:\android\AndroidNDK\android-ndk-r23c\build\\..\sources\cxx-stl\llvm-libc++\include\stdio.h:

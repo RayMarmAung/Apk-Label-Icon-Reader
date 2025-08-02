@@ -1,63 +1,200 @@
 #ifndef RESOURCE_TYPES_H
 #define RESOURCE_TYPES_H
 
-#include "Configuration.h"
-
 #include <string>
 #include <stdint.h>
 #include <memory>
 #include <vector>
 #include <map>
 
-#define Res_MAKEINTERNAL(entry) (0x01000000 | (entry&0xFFFF))
+#define Res_MAKEINTERNAL(entry) (0x01000000 | (entry & 0xFFFF))
 
-enum {
-    RES_NULL_TYPE               = 0x0000,
-    RES_STRING_POOL_TYPE        = 0x0001,
-    RES_TABLE_TYPE              = 0x0002,
-    RES_XML_TYPE                = 0x0003,
+#define DEVICE_BYTE_ORDER LITTLE_ENDIAN
+#if BYTE_ORDER == DEVICE_BYTE_ORDER
+#define dtohs(x) (x)
+#else
+#define dtohs(x) (android_swap_short(x))
+#endif
+
+enum
+{
+    ACONFIGURATION_ORIENTATION_ANY = 0x0000,
+    ACONFIGURATION_ORIENTATION_PORT = 0x0001,
+    ACONFIGURATION_ORIENTATION_LAND = 0x0002,
+    ACONFIGURATION_ORIENTATION_SQUARE = 0x0003,
+
+    ACONFIGURATION_TOUCHSCREEN_ANY = 0x0000,
+    ACONFIGURATION_TOUCHSCREEN_NOTOUCH = 0x0001,
+    ACONFIGURATION_TOUCHSCREEN_STYLUS = 0x0002,
+    ACONFIGURATION_TOUCHSCREEN_FINGER = 0x0003,
+
+    ACONFIGURATION_DENSITY_DEFAULT = 0,
+    ACONFIGURATION_DENSITY_LOW = 120,
+    ACONFIGURATION_DENSITY_MEDIUM = 160,
+    ACONFIGURATION_DENSITY_TV = 213,
+    ACONFIGURATION_DENSITY_HIGH = 240,
+    ACONFIGURATION_DENSITY_XHIGH = 320,
+    ACONFIGURATION_DENSITY_XXHIGH = 480,
+    ACONFIGURATION_DENSITY_XXXHIGH = 640,
+    ACONFIGURATION_DENSITY_ANY = 65534,
+    ACONFIGURATION_DENSITY_NONE = 0xffff,
+
+    ACONFIGURATION_KEYBOARD_ANY = 0x0000,
+    ACONFIGURATION_KEYBOARD_NOKEYS = 0x0001,
+    ACONFIGURATION_KEYBOARD_QWERTY = 0x0002,
+    ACONFIGURATION_KEYBOARD_12KEY = 0x0003,
+
+    ACONFIGURATION_NAVIGATION_ANY = 0x0000,
+    ACONFIGURATION_NAVIGATION_NONAV = 0x0001,
+    ACONFIGURATION_NAVIGATION_DPAD = 0x0002,
+    ACONFIGURATION_NAVIGATION_TRACKBALL = 0x0003,
+    ACONFIGURATION_NAVIGATION_WHEEL = 0x0004,
+
+    ACONFIGURATION_KEYSHIDDEN_ANY = 0x0000,
+    ACONFIGURATION_KEYSHIDDEN_NO = 0x0001,
+    ACONFIGURATION_KEYSHIDDEN_YES = 0x0002,
+    ACONFIGURATION_KEYSHIDDEN_SOFT = 0x0003,
+
+    ACONFIGURATION_NAVHIDDEN_ANY = 0x0000,
+    ACONFIGURATION_NAVHIDDEN_NO = 0x0001,
+    ACONFIGURATION_NAVHIDDEN_YES = 0x0002,
+
+    ACONFIGURATION_SCREENSIZE_ANY = 0x00,
+    ACONFIGURATION_SCREENSIZE_SMALL = 0x01,
+    ACONFIGURATION_SCREENSIZE_NORMAL = 0x02,
+    ACONFIGURATION_SCREENSIZE_LARGE = 0x03,
+    ACONFIGURATION_SCREENSIZE_XLARGE = 0x04,
+
+    ACONFIGURATION_SCREENLONG_ANY = 0x00,
+    ACONFIGURATION_SCREENLONG_NO = 0x1,
+    ACONFIGURATION_SCREENLONG_YES = 0x2,
+
+    ACONFIGURATION_UI_MODE_TYPE_ANY = 0x00,
+    ACONFIGURATION_UI_MODE_TYPE_NORMAL = 0x01,
+    ACONFIGURATION_UI_MODE_TYPE_DESK = 0x02,
+    ACONFIGURATION_UI_MODE_TYPE_CAR = 0x03,
+    ACONFIGURATION_UI_MODE_TYPE_TELEVISION = 0x04,
+    ACONFIGURATION_UI_MODE_TYPE_APPLIANCE = 0x05,
+
+    ACONFIGURATION_UI_MODE_NIGHT_ANY = 0x00,
+    ACONFIGURATION_UI_MODE_NIGHT_NO = 0x1,
+    ACONFIGURATION_UI_MODE_NIGHT_YES = 0x2,
+
+    ACONFIGURATION_SCREEN_WIDTH_DP_ANY = 0x0000,
+
+    ACONFIGURATION_SCREEN_HEIGHT_DP_ANY = 0x0000,
+
+    ACONFIGURATION_SMALLEST_SCREEN_WIDTH_DP_ANY = 0x0000,
+
+    ACONFIGURATION_LAYOUTDIR_ANY = 0x00,
+    ACONFIGURATION_LAYOUTDIR_LTR = 0x01,
+    ACONFIGURATION_LAYOUTDIR_RTL = 0x02,
+
+    ACONFIGURATION_MCC = 0x0001,
+    ACONFIGURATION_MNC = 0x0002,
+    ACONFIGURATION_LOCALE = 0x0004,
+    ACONFIGURATION_TOUCHSCREEN = 0x0008,
+    ACONFIGURATION_KEYBOARD = 0x0010,
+    ACONFIGURATION_KEYBOARD_HIDDEN = 0x0020,
+    ACONFIGURATION_NAVIGATION = 0x0040,
+    ACONFIGURATION_ORIENTATION = 0x0080,
+    ACONFIGURATION_DENSITY = 0x0100,
+    ACONFIGURATION_SCREEN_SIZE = 0x0200,
+    ACONFIGURATION_VERSION = 0x0400,
+    ACONFIGURATION_SCREEN_LAYOUT = 0x0800,
+    ACONFIGURATION_UI_MODE = 0x1000,
+    ACONFIGURATION_SMALLEST_SCREEN_SIZE = 0x2000,
+    ACONFIGURATION_LAYOUTDIR = 0x4000,
+
+    ACONFIGURATION_MNC_ZERO = 0xffff,
+};
+
+enum
+{
+    RES_NULL_TYPE = 0x0000,
+    RES_STRING_POOL_TYPE = 0x0001,
+    RES_TABLE_TYPE = 0x0002,
+    RES_XML_TYPE = 0x0003,
 
     // Chunk types in RES_XML_TYPE
-    RES_XML_FIRST_CHUNK_TYPE    = 0x0100,
-    RES_XML_START_NAMESPACE_TYPE= 0x0100,
-    RES_XML_END_NAMESPACE_TYPE  = 0x0101,
-    RES_XML_START_ELEMENT_TYPE  = 0x0102,
-    RES_XML_END_ELEMENT_TYPE    = 0x0103,
-    RES_XML_CDATA_TYPE          = 0x0104,
-    RES_XML_LAST_CHUNK_TYPE     = 0x017f,
+    RES_XML_FIRST_CHUNK_TYPE = 0x0100,
+    RES_XML_START_NAMESPACE_TYPE = 0x0100,
+    RES_XML_END_NAMESPACE_TYPE = 0x0101,
+    RES_XML_START_ELEMENT_TYPE = 0x0102,
+    RES_XML_END_ELEMENT_TYPE = 0x0103,
+    RES_XML_CDATA_TYPE = 0x0104,
+    RES_XML_LAST_CHUNK_TYPE = 0x017f,
     // This contains a uint32_t array mapping strings in the string
     // pool back to resource identifiers.  It is optional.
-    RES_XML_RESOURCE_MAP_TYPE   = 0x0180,
+    RES_XML_RESOURCE_MAP_TYPE = 0x0180,
 
     // Chunk types in RES_TABLE_TYPE
-    RES_TABLE_PACKAGE_TYPE      = 0x0200,
-    RES_TABLE_TYPE_TYPE         = 0x0201,
-    RES_TABLE_TYPE_SPEC_TYPE    = 0x0202,
-    RES_TABLE_LIBRARY_TYPE      = 0x0203
+    RES_TABLE_PACKAGE_TYPE = 0x0200,
+    RES_TABLE_TYPE_TYPE = 0x0201,
+    RES_TABLE_TYPE_SPEC_TYPE = 0x0202,
+    RES_TABLE_LIBRARY_TYPE = 0x0203
+};
+
+class String
+{
+public:
+    int size()
+    {
+        return mStringStream.str().length();
+    }
+
+    String &append(long number)
+    {
+        mStringStream << number;
+        return *this;
+    }
+
+    String &append(const std::string &str)
+    {
+        mStringStream << str;
+        return *this;
+    }
+
+    String &append(const char *str, int length)
+    {
+        for (int i = 0; i < length; i++)
+        {
+            mStringStream << str[i];
+        }
+        return *this;
+    }
+
+    std::string toStdString()
+    {
+        return mStringStream.str();
+    }
+
+private:
+    std::stringstream mStringStream;
 };
 
 #pragma pack(push, 1)
 
 /**
-* Header that appears at the front of every data chunk in a resource.
-*/
+ * Header that appears at the front of every data chunk in a resource.
+ */
 struct ResChunk_header
 {
-   // Type identifier for this chunk.  The meaning of this value depends
-   // on the containing chunk.
-   uint16_t type;
+    // Type identifier for this chunk.  The meaning of this value depends
+    // on the containing chunk.
+    uint16_t type;
 
-   // Size of the chunk header (in bytes).  Adding this value to
-   // the address of the chunk allows you to find its associated data
-   // (if any).
-   uint16_t headerSize;
+    // Size of the chunk header (in bytes).  Adding this value to
+    // the address of the chunk allows you to find its associated data
+    // (if any).
+    uint16_t headerSize;
 
-   // Total size of this chunk (in bytes).  This is the chunkSize plus
-   // the size of any data associated with the chunk.  Adding this value
-   // to the chunk allows you to completely skip its contents (including
-   // any child chunks).  If this value is the same as chunkSize, there is
-   // no data associated with the chunk.
-   uint32_t size;
+    // Total size of this chunk (in bytes).  This is the chunkSize plus
+    // the size of any data associated with the chunk.  Adding this value
+    // to the chunk allows you to completely skip its contents (including
+    // any child chunks).  If this value is the same as chunkSize, there is
+    // no data associated with the chunk.
+    uint32_t size;
 };
 
 /**
@@ -88,13 +225,14 @@ struct ResStringPool_header
     uint32_t styleCount;
 
     // Flags.
-    enum {
+    enum
+    {
         // If set, the string index is sorted by the string values (based
         // on strcmp16()).
-        SORTED_FLAG = 1<<0,
+        SORTED_FLAG = 1 << 0,
 
         // String pool is encoded in UTF-8
-        UTF8_FLAG = 1<<8
+        UTF8_FLAG = 1 << 8
     };
     uint32_t flags;
 
@@ -104,7 +242,6 @@ struct ResStringPool_header
     // Index from header of the style data.
     uint32_t stylesStart;
 };
-
 
 /**
  * Header for a resource table.  Its data contains a series of
@@ -200,7 +337,8 @@ struct ResTable_typeSpec
     // Number of uint32_t entry configuration masks that follow.
     uint32_t entryCount;
 
-    enum {
+    enum
+    {
         // Additional flag indicating an entry is public.
         SPEC_PUBLIC = 0x40000000
     };
@@ -211,8 +349,10 @@ struct ResTable_config
     // Number of bytes in this structure.
     uint32_t size;
 
-    union {
-        struct {
+    union
+    {
+        struct
+        {
             // Mobile country code (from SIM).  0 means "any".
             uint16_t mcc;
             // Mobile network code (from SIM).  0 means "any".
@@ -221,8 +361,10 @@ struct ResTable_config
         uint32_t imsi;
     };
 
-    union {
-        struct {
+    union
+    {
+        struct
+        {
             // \0\0 means "any".  Otherwise, en, fr, etc.
             char language[2];
 
@@ -232,21 +374,24 @@ struct ResTable_config
         uint32_t locale;
     };
 
-    enum {
-        ORIENTATION_ANY  = ACONFIGURATION_ORIENTATION_ANY,
+    enum
+    {
+        ORIENTATION_ANY = ACONFIGURATION_ORIENTATION_ANY,
         ORIENTATION_PORT = ACONFIGURATION_ORIENTATION_PORT,
         ORIENTATION_LAND = ACONFIGURATION_ORIENTATION_LAND,
         ORIENTATION_SQUARE = ACONFIGURATION_ORIENTATION_SQUARE,
     };
 
-    enum {
-        TOUCHSCREEN_ANY  = ACONFIGURATION_TOUCHSCREEN_ANY,
-        TOUCHSCREEN_NOTOUCH  = ACONFIGURATION_TOUCHSCREEN_NOTOUCH,
-        TOUCHSCREEN_STYLUS  = ACONFIGURATION_TOUCHSCREEN_STYLUS,
-        TOUCHSCREEN_FINGER  = ACONFIGURATION_TOUCHSCREEN_FINGER,
+    enum
+    {
+        TOUCHSCREEN_ANY = ACONFIGURATION_TOUCHSCREEN_ANY,
+        TOUCHSCREEN_NOTOUCH = ACONFIGURATION_TOUCHSCREEN_NOTOUCH,
+        TOUCHSCREEN_STYLUS = ACONFIGURATION_TOUCHSCREEN_STYLUS,
+        TOUCHSCREEN_FINGER = ACONFIGURATION_TOUCHSCREEN_FINGER,
     };
 
-    enum {
+    enum
+    {
         DENSITY_DEFAULT = ACONFIGURATION_DENSITY_DEFAULT,
         DENSITY_LOW = ACONFIGURATION_DENSITY_LOW,
         DENSITY_MEDIUM = ACONFIGURATION_DENSITY_MEDIUM,
@@ -255,11 +400,14 @@ struct ResTable_config
         DENSITY_XHIGH = ACONFIGURATION_DENSITY_XHIGH,
         DENSITY_XXHIGH = ACONFIGURATION_DENSITY_XXHIGH,
         DENSITY_XXXHIGH = ACONFIGURATION_DENSITY_XXXHIGH,
+        DENSITY_ANY = ACONFIGURATION_DENSITY_ANY,
         DENSITY_NONE = ACONFIGURATION_DENSITY_NONE
     };
 
-    union {
-        struct {
+    union
+    {
+        struct
+        {
             uint8_t orientation;
             uint8_t touchscreen;
             uint16_t density;
@@ -267,22 +415,25 @@ struct ResTable_config
         uint32_t screenType;
     };
 
-    enum {
-        KEYBOARD_ANY  = ACONFIGURATION_KEYBOARD_ANY,
-        KEYBOARD_NOKEYS  = ACONFIGURATION_KEYBOARD_NOKEYS,
-        KEYBOARD_QWERTY  = ACONFIGURATION_KEYBOARD_QWERTY,
-        KEYBOARD_12KEY  = ACONFIGURATION_KEYBOARD_12KEY,
+    enum
+    {
+        KEYBOARD_ANY = ACONFIGURATION_KEYBOARD_ANY,
+        KEYBOARD_NOKEYS = ACONFIGURATION_KEYBOARD_NOKEYS,
+        KEYBOARD_QWERTY = ACONFIGURATION_KEYBOARD_QWERTY,
+        KEYBOARD_12KEY = ACONFIGURATION_KEYBOARD_12KEY,
     };
 
-    enum {
-        NAVIGATION_ANY  = ACONFIGURATION_NAVIGATION_ANY,
-        NAVIGATION_NONAV  = ACONFIGURATION_NAVIGATION_NONAV,
-        NAVIGATION_DPAD  = ACONFIGURATION_NAVIGATION_DPAD,
-        NAVIGATION_TRACKBALL  = ACONFIGURATION_NAVIGATION_TRACKBALL,
-        NAVIGATION_WHEEL  = ACONFIGURATION_NAVIGATION_WHEEL,
+    enum
+    {
+        NAVIGATION_ANY = ACONFIGURATION_NAVIGATION_ANY,
+        NAVIGATION_NONAV = ACONFIGURATION_NAVIGATION_NONAV,
+        NAVIGATION_DPAD = ACONFIGURATION_NAVIGATION_DPAD,
+        NAVIGATION_TRACKBALL = ACONFIGURATION_NAVIGATION_TRACKBALL,
+        NAVIGATION_WHEEL = ACONFIGURATION_NAVIGATION_WHEEL,
     };
 
-    enum {
+    enum
+    {
         MASK_KEYSHIDDEN = 0x0003,
         KEYSHIDDEN_ANY = ACONFIGURATION_KEYSHIDDEN_ANY,
         KEYSHIDDEN_NO = ACONFIGURATION_KEYSHIDDEN_NO,
@@ -290,7 +441,8 @@ struct ResTable_config
         KEYSHIDDEN_SOFT = ACONFIGURATION_KEYSHIDDEN_SOFT,
     };
 
-    enum {
+    enum
+    {
         MASK_NAVHIDDEN = 0x000c,
         SHIFT_NAVHIDDEN = 2,
         NAVHIDDEN_ANY = ACONFIGURATION_NAVHIDDEN_ANY << SHIFT_NAVHIDDEN,
@@ -298,8 +450,10 @@ struct ResTable_config
         NAVHIDDEN_YES = ACONFIGURATION_NAVHIDDEN_YES << SHIFT_NAVHIDDEN,
     };
 
-    union {
-        struct {
+    union
+    {
+        struct
+        {
             uint8_t keyboard;
             uint8_t navigation;
             uint8_t inputFlags;
@@ -308,32 +462,40 @@ struct ResTable_config
         uint32_t input;
     };
 
-    enum {
+    enum
+    {
         SCREENWIDTH_ANY = 0
     };
 
-    enum {
+    enum
+    {
         SCREENHEIGHT_ANY = 0
     };
 
-    union {
-        struct {
+    union
+    {
+        struct
+        {
             uint16_t screenWidth;
             uint16_t screenHeight;
         };
         uint32_t screenSize;
     };
 
-    enum {
+    enum
+    {
         SDKVERSION_ANY = 0
     };
 
-    enum {
+    enum
+    {
         MINORVERSION_ANY = 0
     };
 
-    union {
-        struct {
+    union
+    {
+        struct
+        {
             uint16_t sdkVersion;
             // For now minorVersion must always be 0!!!  Its meaning
             // is currently undefined.
@@ -342,7 +504,8 @@ struct ResTable_config
         uint32_t version;
     };
 
-    enum {
+    enum
+    {
         // screenLayout bits for screen size class.
         MASK_SCREENSIZE = 0x0f,
         SCREENSIZE_ANY = ACONFIGURATION_SCREENSIZE_ANY,
@@ -366,7 +529,8 @@ struct ResTable_config
         LAYOUTDIR_RTL = ACONFIGURATION_LAYOUTDIR_RTL << SHIFT_LAYOUTDIR,
     };
 
-    enum {
+    enum
+    {
         // uiMode bits for the mode type.
         MASK_UI_MODE_TYPE = 0x0f,
         UI_MODE_TYPE_ANY = ACONFIGURATION_UI_MODE_TYPE_ANY,
@@ -384,8 +548,10 @@ struct ResTable_config
         UI_MODE_NIGHT_YES = ACONFIGURATION_UI_MODE_NIGHT_YES << SHIFT_UI_MODE_NIGHT,
     };
 
-    union {
-        struct {
+    union
+    {
+        struct
+        {
             uint8_t screenLayout;
             uint8_t uiMode;
             uint16_t smallestScreenWidthDp;
@@ -393,8 +559,10 @@ struct ResTable_config
         uint32_t screenConfig;
     };
 
-    union {
-        struct {
+    union
+    {
+        struct
+        {
             uint16_t screenWidthDp;
             uint16_t screenHeightDp;
         };
@@ -404,7 +572,8 @@ struct ResTable_config
     // Flags indicating a set of config values.  These flag constants must
     // match the corresponding ones in android.content.pm.ActivityInfo and
     // attrs_manifest.xml.
-    enum {
+    enum
+    {
         CONFIG_MCC = ACONFIGURATION_MCC,
         CONFIG_MNC = ACONFIGURATION_MCC,
         CONFIG_LOCALE = ACONFIGURATION_LOCALE,
@@ -422,15 +591,337 @@ struct ResTable_config
         CONFIG_LAYOUTDIR = ACONFIGURATION_LAYOUTDIR,
     };
 
-    std::string toString() const;
-};
+    std::string toString() const
+    {
+        String res;
 
+        if (mcc != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            res.append(dtohs(mcc)).append("mcc");
+        }
+        if (mnc != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            res.append(dtohs(mnc)).append("mnc");
+        }
+        if (language[0] != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            res.append(language, 2);
+        }
+        if (country[0] != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            res.append(country, 2);
+        }
+        if ((screenLayout & MASK_LAYOUTDIR) != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (screenLayout & ResTable_config::MASK_LAYOUTDIR)
+            {
+            case ResTable_config::LAYOUTDIR_LTR:
+                res.append("ldltr");
+                break;
+            case ResTable_config::LAYOUTDIR_RTL:
+                res.append("ldrtl");
+                break;
+            default:
+                res.append("layoutDir=")
+                    .append(dtohs(screenLayout & ResTable_config::MASK_LAYOUTDIR));
+                break;
+            }
+        }
+        if (smallestScreenWidthDp != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            res.append("sw").append(dtohs(smallestScreenWidthDp)).append("dp");
+        }
+        if (screenWidthDp != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            res.append("w").append(dtohs(screenWidthDp)).append("dp");
+        }
+        if (screenHeightDp != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            res.append("h").append(dtohs(screenHeightDp)).append("dp");
+        }
+        if ((screenLayout & MASK_SCREENSIZE) != SCREENSIZE_ANY)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (screenLayout & ResTable_config::MASK_SCREENSIZE)
+            {
+            case ResTable_config::SCREENSIZE_SMALL:
+                res.append("small");
+                break;
+            case ResTable_config::SCREENSIZE_NORMAL:
+                res.append("normal");
+                break;
+            case ResTable_config::SCREENSIZE_LARGE:
+                res.append("large");
+                break;
+            case ResTable_config::SCREENSIZE_XLARGE:
+                res.append("xlarge");
+                break;
+            default:
+                res.append("screenLayoutSize=")
+                    .append(dtohs(screenLayout & ResTable_config::MASK_SCREENSIZE));
+                break;
+            }
+        }
+        if ((screenLayout & MASK_SCREENLONG) != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (screenLayout & ResTable_config::MASK_SCREENLONG)
+            {
+            case ResTable_config::SCREENLONG_NO:
+                res.append("notlong");
+                break;
+            case ResTable_config::SCREENLONG_YES:
+                res.append("long");
+                break;
+            default:
+                res.append("screenLayoutLong=")
+                    .append(dtohs(screenLayout & ResTable_config::MASK_SCREENLONG));
+                break;
+            }
+        }
+        if (orientation != ORIENTATION_ANY)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (orientation)
+            {
+            case ResTable_config::ORIENTATION_PORT:
+                res.append("port");
+                break;
+            case ResTable_config::ORIENTATION_LAND:
+                res.append("land");
+                break;
+            case ResTable_config::ORIENTATION_SQUARE:
+                res.append("square");
+                break;
+            default:
+                res.append("orientation=").append(dtohs(orientation));
+                break;
+            }
+        }
+        if ((uiMode & MASK_UI_MODE_TYPE) != UI_MODE_TYPE_ANY)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (uiMode & ResTable_config::MASK_UI_MODE_TYPE)
+            {
+            case ResTable_config::UI_MODE_TYPE_DESK:
+                res.append("desk");
+                break;
+            case ResTable_config::UI_MODE_TYPE_CAR:
+                res.append("car");
+                break;
+            case ResTable_config::UI_MODE_TYPE_TELEVISION:
+                res.append("television");
+                break;
+            case ResTable_config::UI_MODE_TYPE_APPLIANCE:
+                res.append("appliance");
+                break;
+            default:
+                res.append("uiModeType=")
+                    .append(dtohs(screenLayout & ResTable_config::MASK_UI_MODE_TYPE));
+                break;
+            }
+        }
+        if ((uiMode & MASK_UI_MODE_NIGHT) != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (uiMode & ResTable_config::MASK_UI_MODE_NIGHT)
+            {
+            case ResTable_config::UI_MODE_NIGHT_NO:
+                res.append("notnight");
+                break;
+            case ResTable_config::UI_MODE_NIGHT_YES:
+                res.append("night");
+                break;
+            default:
+                res.append("uiModeNight=")
+                    .append(dtohs(uiMode & MASK_UI_MODE_NIGHT));
+                break;
+            }
+        }
+        if (density != DENSITY_DEFAULT)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (density)
+            {
+            case ResTable_config::DENSITY_LOW:
+                res.append("ldpi");
+                break;
+            case ResTable_config::DENSITY_MEDIUM:
+                res.append("mdpi");
+                break;
+            case ResTable_config::DENSITY_TV:
+                res.append("tvdpi");
+                break;
+            case ResTable_config::DENSITY_HIGH:
+                res.append("hdpi");
+                break;
+            case ResTable_config::DENSITY_XHIGH:
+                res.append("xhdpi");
+                break;
+            case ResTable_config::DENSITY_XXHIGH:
+                res.append("xxhdpi");
+                break;
+            case ResTable_config::DENSITY_XXXHIGH:
+                res.append("xxxhdpi");
+                break;
+            case ResTable_config::DENSITY_NONE:
+                res.append("nodpi");
+                break;
+            case ResTable_config::DENSITY_ANY:
+                res.append("anydpi");
+                break;
+            default:
+                res.append(dtohs(density)).append("dpi");
+                break;
+            }
+        }
+        if (touchscreen != TOUCHSCREEN_ANY)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (touchscreen)
+            {
+            case ResTable_config::TOUCHSCREEN_NOTOUCH:
+                res.append("notouch");
+                break;
+            case ResTable_config::TOUCHSCREEN_FINGER:
+                res.append("finger");
+                break;
+            case ResTable_config::TOUCHSCREEN_STYLUS:
+                res.append("stylus");
+                break;
+            default:
+                res.append("touchscreen=").append(dtohs(touchscreen));
+                break;
+            }
+        }
+        if (keyboard != KEYBOARD_ANY)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (keyboard)
+            {
+            case ResTable_config::KEYBOARD_NOKEYS:
+                res.append("nokeys");
+                break;
+            case ResTable_config::KEYBOARD_QWERTY:
+                res.append("qwerty");
+                break;
+            case ResTable_config::KEYBOARD_12KEY:
+                res.append("12key");
+                break;
+            default:
+                res.append("keyboard=").append(dtohs(keyboard));
+                break;
+            }
+        }
+        if ((inputFlags & MASK_KEYSHIDDEN) != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (inputFlags & MASK_KEYSHIDDEN)
+            {
+            case ResTable_config::KEYSHIDDEN_NO:
+                res.append("keysexposed");
+                break;
+            case ResTable_config::KEYSHIDDEN_YES:
+                res.append("keyshidden");
+                break;
+            case ResTable_config::KEYSHIDDEN_SOFT:
+                res.append("keyssoft");
+                break;
+            }
+        }
+        if (navigation != NAVIGATION_ANY)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (navigation)
+            {
+            case ResTable_config::NAVIGATION_NONAV:
+                res.append("nonav");
+                break;
+            case ResTable_config::NAVIGATION_DPAD:
+                res.append("dpad");
+                break;
+            case ResTable_config::NAVIGATION_TRACKBALL:
+                res.append("trackball");
+                break;
+            case ResTable_config::NAVIGATION_WHEEL:
+                res.append("wheel");
+                break;
+            default:
+                res.append("navigation=").append(dtohs(navigation));
+                break;
+            }
+        }
+        if ((inputFlags & MASK_NAVHIDDEN) != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            switch (inputFlags & MASK_NAVHIDDEN)
+            {
+            case ResTable_config::NAVHIDDEN_NO:
+                res.append("navsexposed");
+                break;
+            case ResTable_config::NAVHIDDEN_YES:
+                res.append("navhidden");
+                break;
+            default:
+                res.append("inputFlagsNavHidden=")
+                    .append(dtohs(inputFlags & MASK_NAVHIDDEN));
+                break;
+            }
+        }
+        if (screenSize != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            res.append(dtohs(screenWidth)).append("x").append(dtohs(screenHeight));
+        }
+        if (version != 0)
+        {
+            if (res.size() > 0)
+                res.append("-");
+            res.append("v").append(dtohs(sdkVersion));
+            if (minorVersion != 0)
+            {
+                res.append(".").append(dtohs(minorVersion));
+            }
+        }
+
+        return res.toStdString();
+    }
+};
 
 struct ResTable_type
 {
     struct ResChunk_header header;
 
-    enum {
+    enum
+    {
         NO_ENTRY = 0xFFFFFFFF
     };
 
@@ -464,7 +955,6 @@ struct ResStringPool_ref
     uint32_t index;
 };
 
-
 /**
  * This is the beginning of information about an entry in the resource
  * table.  It holds the reference to the name of this entry, and is
@@ -478,7 +968,8 @@ struct ResTable_entry
     // Number of bytes in this structure.
     uint16_t size;
 
-    enum {
+    enum
+    {
         // If set, this is a complex entry, holding a set of name/value
         // mappings.  It is followed by an array of ResTable_map structures.
         FLAG_COMPLEX = 0x0001,
@@ -534,7 +1025,8 @@ struct Res_value
     uint8_t res0;
 
     // Type of the data value.
-    enum {
+    enum
+    {
         // The 'data' is either 0 or 1, specifying this resource is either
         // undefined or empty, respectively.
         TYPE_NULL = 0x00,
@@ -592,7 +1084,8 @@ struct Res_value
     uint8_t dataType;
 
     // Structure of complex data values (TYPE_UNIT and TYPE_FRACTION)
-    enum {
+    enum
+    {
         // Where the unit type information is.  This gives us 16 possible
         // types, as defined below.
         COMPLEX_UNIT_SHIFT = 0,
@@ -638,7 +1131,8 @@ struct Res_value
     };
 
     // Possible data values for TYPE_NULL.
-    enum {
+    enum
+    {
         // The value is not defined.
         DATA_NULL_UNDEFINED = 0,
         // The value is explicitly defined as empty.
@@ -663,7 +1157,8 @@ struct ResTable_map
     ResTable_ref name;
 
     // Special values for 'name' when defining attribute resources.
-    enum {
+    enum
+    {
         // This entry holds the attribute's type code.
         ATTR_TYPE = Res_MAKEINTERNAL(0),
 
@@ -688,7 +1183,8 @@ struct ResTable_map
     };
 
     // Bit mask of allowed types, for use with ATTR_TYPE.
-    enum {
+    enum
+    {
         // No type has been defined for this attribute, use generic
         // type handling.  The low 16 bits are for types that can be
         // handled generically; the upper 16 require additional information
@@ -696,43 +1192,44 @@ struct ResTable_map
         TYPE_ANY = 0x0000FFFF,
 
         // Attribute holds a references to another resource.
-        TYPE_REFERENCE = 1<<0,
+        TYPE_REFERENCE = 1 << 0,
 
         // Attribute holds a generic string.
-        TYPE_STRING = 1<<1,
+        TYPE_STRING = 1 << 1,
 
         // Attribute holds an integer value.  ATTR_MIN and ATTR_MIN can
         // optionally specify a constrained range of possible integer values.
-        TYPE_INTEGER = 1<<2,
+        TYPE_INTEGER = 1 << 2,
 
         // Attribute holds a boolean integer.
-        TYPE_BOOLEAN = 1<<3,
+        TYPE_BOOLEAN = 1 << 3,
 
         // Attribute holds a color value.
-        TYPE_COLOR = 1<<4,
+        TYPE_COLOR = 1 << 4,
 
         // Attribute holds a floating point value.
-        TYPE_FLOAT = 1<<5,
+        TYPE_FLOAT = 1 << 5,
 
         // Attribute holds a dimension value, such as "20px".
-        TYPE_DIMENSION = 1<<6,
+        TYPE_DIMENSION = 1 << 6,
 
         // Attribute holds a fraction value, such as "20%".
-        TYPE_FRACTION = 1<<7,
+        TYPE_FRACTION = 1 << 7,
 
         // Attribute holds an enumeration.  The enumeration values are
         // supplied as additional entries in the map.
-        TYPE_ENUM = 1<<16,
+        TYPE_ENUM = 1 << 16,
 
         // Attribute holds a bitmaks of flags.  The flag bit values are
         // supplied as additional entries in the map.
-        TYPE_FLAGS = 1<<17
+        TYPE_FLAGS = 1 << 17
     };
 
     // Enum of localization modes, for use with ATTR_L10N.
-    enum {
+    enum
+    {
         L10N_NOT_REQUIRED = 0,
-        L10N_SUGGESTED    = 1
+        L10N_SUGGESTED = 1
     };
 
     // This mapping's value.
@@ -742,35 +1239,56 @@ struct ResTable_map
 
 typedef unsigned char byte;
 
-struct EntryPool {
+struct EntryPool
+{
     std::shared_ptr<uint32_t> pOffsets;
     std::shared_ptr<byte> pData;
     uint32_t dataSize;
     uint32_t offsetCount;
 };
 
-struct ResStringPool {
+struct ResStringPool
+{
     ResStringPool_header header;
     std::shared_ptr<uint32_t> pOffsets;
     std::shared_ptr<byte> pStrings;
 };
 typedef std::shared_ptr<ResStringPool> ResStringPoolPtr;
 
-struct ResTableType {
+struct ResTableType
+{
     ResTable_type header;
     EntryPool entryPool;
-    std::vector<ResTable_entry*> entries;
-    std::vector<Res_value*> values;
-    std::vector<std::vector<ResTable_map*> > maps;
+    std::vector<ResTable_entry *> entries;
+    std::vector<Res_value *> values;
+    std::vector<std::vector<ResTable_map *>> maps;
 };
 typedef std::shared_ptr<ResTableType> ResTableTypePtr;
 
-struct PackageResource {
+struct PackageResource
+{
     ResTable_package header;
     ResStringPoolPtr pTypes;
     ResStringPoolPtr pKeys;
-    std::map<int, std::vector<ResTableTypePtr> > resTablePtrs;
+    std::map<int, std::vector<ResTableTypePtr>> resTablePtrs;
 };
 typedef std::shared_ptr<PackageResource> PackageResourcePtr;
 
-#endif  /*RESOURCE_TYPES_H*/
+struct layerContent
+{
+    std::string type;
+    std::string source;
+    std::string insetPercentage;
+    std::string color;
+    std::vector<std::string> layerItems;
+};
+
+struct GradientStop 
+{
+    uint32_t argb;
+    float offset;
+};
+
+
+
+#endif /*RESOURCE_TYPES_H*/

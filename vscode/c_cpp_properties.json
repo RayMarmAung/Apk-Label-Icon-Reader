@@ -1,18 +1,31 @@
 {
-    "configurations": [
-      {
-        "name": "Win32",
-        "includePath": [
+  "configurations": [
+    {
+      "name": "Win32",
+      "includePath": [
+        "${workspaceFolder}/minizip",
+        "${workspaceFolder}/src",
+        "C:/android/AndroidNDK/android-ndk-r23c/sources/cxx-stl/llvm-libc++/include",
+        "C:/android/AndroidNDK/android-ndk-r23c/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include",
+        "C:/android/AndroidNDK/android-ndk-r23c/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android"
+      ],
+      "browse": {
+        "path": [
           "${workspaceFolder}/minizip",
-          "${workspaceFolder}/src"
+          "${workspaceFolder}/src",
+          "C:/android/AndroidNDK/android-ndk-r23c/sources/cxx-stl/llvm-libc++/include",
+          "C:/android/AndroidNDK/android-ndk-r23c/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include",
+          "C:/android/AndroidNDK/android-ndk-r23c/toolchains/llvm/prebuilt/windows-x86_64/sysroot/usr/include/aarch64-linux-android"
         ],
-        "defines": [],
-        "compilerPath": "C:/android/AndroidNDK/android-ndk-r23c/toolchains/llvm/prebuilt/windows-x86_64/bin/clang++.exe",
-        "intelliSenseMode": "windows-clang-x64",
-        "cStandard": "c11",
-        "cppStandard": "c++17"
-      }
-    ],
-    "version": 4
-  }
-  
+        "limitSymbolsToIncludedHeaders": true,
+        "databaseFilename": ""
+      },
+      "defines": [],
+      "compilerPath": "C:/android/AndroidNDK/android-ndk-r23c/toolchains/llvm/prebuilt/windows-x86_64/bin/clang++.exe",
+      "intelliSenseMode": "windows-clang-x64",
+      "cStandard": "c11",
+      "cppStandard": "c++17"
+    }
+  ],
+  "version": 4
+}

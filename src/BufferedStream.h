@@ -12,20 +12,45 @@
 class buffered_stream
 {
 public:
-    buffered_stream(void *zip, size_t buffer_size = 512)
+    buffered_stream() 
+    {
+
+    }
+    
+    buffered_stream(void *zip, size_t buffer_size = 4096)
         : zip_(zip), buf_len_(buffer_size), buf_pos_(0)
     {
-        mz_zip_file *info = 0;
-        int32_t err = mz_zip_reader_entry_get_info(zip_, &info);
-        if (err != MZ_OK || info == nullptr)
-            total_ = 0;
-        total_ = info->uncompressed_size;
-        buffer_.resize(total_);
+        if (zip != nullptr)
+        {
+            mz_zip_file *info = 0;
+            int32_t err = mz_zip_reader_entry_get_info(zip_, &info);
+            if (err != MZ_OK || info == nullptr)
+                total_ = 0;
+            total_ = info->uncompressed_size;
+            buffer_.resize(total_);
+        }
+    }
+
+    void set_zip(void *zip) 
+    {
+        if (zip != nullptr) 
+        {
+            zip_ = zip;
+            buf_len_ = 4096;
+            buf_pos_ = 0;
+
+            mz_zip_file *info = 0;
+            int32_t err = mz_zip_reader_entry_get_info(zip_, &info);
+            if (err != MZ_OK || info == nullptr)
+                total_ = 0;
+            total_ = info->uncompressed_size;
+            buffer_.resize(total_);
+        }
     }
 
     // current pos moved
     template <typename T>
-    T get() 
+    T get()
     {
         ensure(sizeof(T));
         refill(sizeof(T));
@@ -145,15 +170,15 @@ public:
         return get_uleb128() - 1;
     }
 
-    const char *get_c_str() 
+    const char *get_c_str()
     {
         str_buf_.clear();
-        while (true) 
+        while (true)
         {
             ensure(1);
             refill(1);
             char c = buffer_[buf_pos_++];
-            if (c == '\0') 
+            if (c == '\0')
             {
                 str_buf_.push_back('\0');
                 break;
@@ -196,9 +221,13 @@ private:
     {
         while (buf_pos_ + n > total_read_)
         {
+            if (buffer_.size() < total_read_ + buf_len_)
+                buffer_.resize(total_read_ + buf_len_);
+
             size_t read = mz_zip_reader_entry_read(zip_, buffer_.data() + total_read_, buf_len_);
             if (read <= 0)
                 throw std::runtime_error("EOF or failed to refill stream");
+
             total_read_ += read;
         }
     }

@@ -8,6 +8,7 @@ LOCAL_CFLAGS += -DHAVE_ZLIB
 
 LOCAL_CPP_FEATURES += exceptions
 LOCAL_MODULE    := mytool
+
 LOCAL_SRC_FILES := \
 minizip/mz_strm.c\
 minizip/mz_strm_buf.c \
@@ -21,8 +22,6 @@ minizip/mz_os_posix.c \
 minizip/mz_strm_split.c \
 minizip/mz_strm_zlib.c \
 src/tinyxml2.cpp \
-src/axml_parser.cpp \
-src/arsc_parser.cpp \
 src/main.cpp \
 
 LOCAL_C_INCLUDES := \
